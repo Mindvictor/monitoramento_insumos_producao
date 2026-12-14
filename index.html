@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monitor de Consumo de Insumos por Lote</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <section class="card">
+      <header class="topo">
+        <div>
+          <span class="badge">batch-monitor v1.0</span>
+          <h1>Monitor de Consumo por Lote</h1>
+          <p class="subtitle">Controle de saldo, rendimento percentual e alertas de nível crítico.</p>
+        </div>
+        <div class="kpi-row">
+          <div class="kpi-box">
+            <span>Lotes Listados</span>
+            <strong id="kpi-total">0</strong>
+          </div>
+          <div class="kpi-box alerta-kpi">
+            <span>Em Alerta / Esgotado</span>
+            <strong id="kpi-alerta">0</strong>
+          </div>
+        </div>
+      </header>
+
+      <p id="feedback" class="alerta" role="alert" hidden></p>
+
+      <div class="forms-grid">
+        <form id="form-lote" class="sub-box">
+          <h2>Novo Lote</h2>
+
+          <label for="codigo_lote">Código do Lote</label>
+          <input type="text" id="codigo_lote" placeholder="Ex: LT-2026-04" required />
+
+          <label for="insumo">Insumo / Material</label>
+          <input type="text" id="insumo" placeholder="Ex: Aditivo Dispersante" required />
+
+          <div class="row-3">
+            <div>
+              <label for="unidade">Unidade</label>
+              <select id="unidade">
+                <option value="kg">kg</option>
+                <option value="L">L</option>
+                <option value="un">un</option>
+                <option value="m">m</option>
+              </select>
+            </div>
+            <div>
+              <label for="qtd_inicial">Qtd. Inicial</label>
+              <input type="number" id="qtd_inicial" step="0.01" min="0.01" placeholder="250" required />
+            </div>
+            <div>
+              <label for="alerta_pct">Alerta (%)</label>
+              <input type="number" id="alerta_pct" step="1" min="1" max="99" value="20" required />
+            </div>
+          </div>
+
+          <button type="submit">Cadastrar Lote</button>
+        </form>
+
+        <form id="form-consumo" class="sub-box">
+          <h2>Registrar Consumo</h2>
+
+          <label for="select-lote">Lote de Origem</label>
+          <select id="select-lote" required></select>
+
+          <div class="row-2">
+            <div>
+              <label for="etapa">Etapa / Processo</label>
+              <input type="text" id="etapa" placeholder="Ex: Mistura / Envase" required />
+            </div>
+            <div>
+              <label for="quantidade">Qtd. Consumida</label>
+              <input type="number" id="quantidade" step="0.01" min="0.01" placeholder="25.5" required />
+            </div>
+          </div>
+
+          <div class="row-2">
+            <div>
+              <label for="operador">Operador</label>
+              <input type="text" id="operador" placeholder="Ex: Victor M." required />
+            </div>
+            <div>
+              <label for="observacao">Observação (Opcional)</label>
+              <input type="text" id="observacao" placeholder="Ex: Ordem #402" />
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primario">Baixar do Lote</button>
+        </form>
+      </div>
+
+      <section class="bloco-tabela">
+        <div class="barra-filtros">
+          <h3>Status dos Lotes</h3>
+          <div class="controles-filtro">
+            <input type="text" id="filtro-busca" placeholder="Filtrar por lote ou insumo..." />
+            <label class="check-label">
+              <input type="checkbox" id="filtro-alerta" />
+              Somente alertas
+            </label>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Lote</th>
+                <th>Insumo</th>
+                <th>Inicial</th>
+                <th>Consumido</th>
+                <th>Saldo Atual</th>
+                <th>Restante</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-lotes"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="bloco-tabela">
+        <div class="barra-filtros">
+          <h3>Histórico de Consumos</h3>
+          <select id="filtro-historico-lote">
+            <option value="">Todos os lotes</option>
+          </select>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Data / Hora</th>
+                <th>Lote</th>
+                <th>Insumo</th>
+                <th>Etapa</th>
+                <th>Qtd.</th>
+                <th>Operador</th>
+                <th>Obs.</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-consumos"></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
